@@ -780,6 +780,10 @@ class SP extends Source {
 		if (isset($state['saml:sp:SessionIndex'])) {
 			$authProcState['saml:sp:SessionIndex'] = $state['saml:sp:SessionIndex'];
 		}
+        // ProcessingChain lee 'entityid' (en minúsculas) de los dos arrays; los metadatos clave usan 'entityID'
+        // o no lo llevan: sin esto, PHP 8 avisa de «Undefined array key "entityid"» en cada login.
+        $idpMetadataArray['entityid'] = $idpMetadataArray['entityid'] ?? $idpMetadataArray['entityID'] ?? $idp;
+        $spMetadataArray['entityid'] = $spMetadataArray['entityid'] ?? $spMetadataArray['entityID'] ?? '';
         $pc = new ProcessingChain($idpMetadataArray, $spMetadataArray, 'sp');
 		$pc->processState($authProcState);
         

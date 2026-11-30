@@ -3043,7 +3043,9 @@ class SPlib {
     $this->inResponseTo        = "".$samlResponse["InResponseTo"];
     $this->responseDestination = "".$samlResponse["Destination"];
     $this->responseIssuer      = "".$samlResponse->children(self::NS_SAML2,false)->Issuer;
-    $this->responseNameId      = "".$samlResponse->children(self::NS_SAML2,false)->Assertion[0]->Subject->NameID;
+    // Una LogoutResponse no lleva Assertion: NameID vacío (antes, aviso de PHP 8 «property on null»)
+    $assertion = $samlResponse->children(self::NS_SAML2,false)->Assertion[0];
+    $this->responseNameId      = ($assertion !== null && isset($assertion->Subject)) ? "".$assertion->Subject->NameID : "";
 
     self::trace("inResponseTo:        ".$this->inResponseTo);
     self::trace("responseDestination: ".$this->responseDestination);

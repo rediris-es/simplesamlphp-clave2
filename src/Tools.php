@@ -176,7 +176,7 @@ class Tools {
      * @param string|null $default
      * @return string|NULL
      */
-    public static function getString (Configuration $configArray, string $field, string $default=NULL): ?string
+    public static function getString (Configuration $configArray, string $field, ?string $default=NULL): ?string
     {
         try{
             return $configArray->getString($field);
@@ -191,7 +191,7 @@ class Tools {
      * @param boolean|null $default
      * @return boolean|NULL
      */
-    public static function getBoolean (Configuration $configArray, string $field, bool $default=NULL): bool
+    public static function getBoolean (Configuration $configArray, string $field, ?bool $default=NULL): bool
     {
         try{
             return $configArray->getBoolean($field);
@@ -206,7 +206,7 @@ class Tools {
      * @param int|null $default
      * @return int|null
      */
-    public static function getInteger (Configuration $configArray, string $field, int $default=NULL): ?int
+    public static function getInteger (Configuration $configArray, string $field, ?int $default=NULL): ?int
     {
         try{
             return $configArray->getInteger($field);
@@ -221,7 +221,7 @@ class Tools {
      * @param array|null $default
      * @return array|null
      */
-    public static function getArray (Configuration $configArray, string $field, array $default=NULL): ?array
+    public static function getArray (Configuration $configArray, string $field, ?array $default=NULL): ?array
     {
         try{
             return $configArray->getArray($field);

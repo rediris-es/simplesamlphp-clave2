@@ -273,6 +273,9 @@ class IdP
         }
 
         $idpMetadata = $idp->getConfig()->toArray();
+        // ProcessingChain lee 'entityid' (en minúsculas) de los dos arrays (ver Auth/Source/SP.php)
+        $idpMetadata['entityid'] = $idpMetadata['entityid'] ?? $idpMetadata['entityID'] ?? $idp->getId();
+        $spMetadata['entityid'] = $spMetadata['entityid'] ?? $spMetadata['entityID'] ?? '';
 
         $pc = new ProcessingChain($idpMetadata, $spMetadata, 'idp');
 
@@ -398,7 +401,7 @@ class IdP
      * @param Error\Exception|null $error The error that occurred during session termination (if any).
      * @throws Error\Exception
      */
-    public function handleLogoutResponse(string $assocId, ?string $relayState, Error\Exception $error = null)
+    public function handleLogoutResponse(string $assocId, ?string $relayState, ?Error\Exception $error = null)
     {
         throw new Error\Exception('Logout not supported in eIDAS.');
     }

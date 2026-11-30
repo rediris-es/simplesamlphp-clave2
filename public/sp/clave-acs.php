@@ -145,9 +145,11 @@ if(isset($state['idp:postParams:mode'])
 }else{
     //Add additional post params as attributes on the response (it is
     //expected that these params will be promoted to attrs in the future)
+    // Como lista de valores, igual que el resto de atributos: con una cadena suelta, Session::doLogin()
+    // avisa en PHP 8 (foreach sobre una cadena). En la respuesta al SP sale igual (un AttributeValue).
     foreach ($_POST as $name => $value){
         if(in_array($name,$allowedRespPostParams))
-            $attributes[$name] = $value;
+            $attributes[$name] = is_array($value) ? array_values($value) : array($value);
     }
 }
 
